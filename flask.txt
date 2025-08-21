@@ -1,0 +1,58 @@
+    flask
+    - pip install flask
+    pip install flask-wtf
+    - 파이썬 웹 애플리케이션 프레임워크 ( == spring)
+    - 경량 프레임워크
+
+    django
+    - 파이썬 웹 애플리케이션 프레임워크
+    - flask에 비해 더 많은 거의 모든 기능 제공 프레임워크
+    - 관리자페이지, 시큐리티 기능 제공
+
+    WSGI(Web Server Gateway Interface) server
+    - 웹 서버와 웹 애플리케이션(파이썬 애플리케이션)간의 인터페이스를 정의하는 표준
+    
+    서버구동
+    앱 실행명령어 (debug 모드 on상태로 실행)
+    flask --app 경로 run --debug
+    flask --app todo/hello run --debug
+
+    프로젝트 구조
+
+    폴더 --- app 폴더 생성(todo)
+              |
+              |--- forms.py (DTO 역할)
+              |--- views.py (여러개 작성하기에 폴더를 따로 생성함 / Controller 역할)
+              |--- models.py (Entity 역할)
+              |--- templates 폴더 (템플릿파일html)
+              |--- static 폴더 (css, js, img)
+        config.py (환경변수 저장)
+            
+    블루프린트 : 라우팅 함수의 체계적 관리
+
+    데이터베이스
+        - ORM(클래스 == 테이블)
+        - Java에서는 ORM구현을 위해 JPA를 이용 => 하이버네이트 구현체
+        - Python flask 에서는 ORM을 제공하는 SQLAlchemy 라이브러리 이용
+
+    pip install SQLAlchemy
+    pip install flask-migrate
+    pip install email_validator
+    
+    DB  연동하기
+    -- todo 앱이 SQLAlchemy를 사용 할 수 있는 준비 (초기화)
+    
+    set FLASK_APP=todo
+    flask db init
+
+    -- db 생성
+    flask db migrate
+
+    -- table 생성
+    flask db upgrade
+
+
+
+    회원가입을 위한 시큐리티적용
+
+    from werkzeug.security import check_password_hash, generate_password_hash
